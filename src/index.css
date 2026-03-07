@@ -1,0 +1,82 @@
+@import '@fontsource/architects-daughter';
+@import '@fontsource/playfair-display';
+@import '@fontsource/inter';
+@import '@fontsource/great-vibes';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 25% 16%;
+    --foreground: 0 0% 100%;
+  }
+
+  body {
+    background: radial-gradient(
+      circle at top left,
+      #2a3147 0%,
+      #1f2333 60%,
+      #171a26 100%
+    );
+    color: white;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+  }
+}
+
+/* ============================= */
+/* TITLE STYLES */
+/* ============================= */
+
+.font-handdrawn {
+  font-family: 'Architects Daughter', cursive;
+}
+
+.font-serif-soft {
+  font-family: 'Playfair Display', serif;
+}
+
+.glow-text {
+  text-shadow:
+    0 0 8px rgb(183, 224, 255),
+    0 0 20px rgba(138, 193, 255, 0.9);
+}
+
+.font-guess {
+  font-family: 'Great Vibes', cursive;
+}
+
+/* ============================= */
+/* CLUES */
+/* ============================= */
+
+.clue-text {
+  @apply text-sm md:text-base text-white/85 leading-relaxed;
+}
+
+.clue-title {
+  @apply text-xl md:text-2xl font-semibold text-white mb-4;
+}
+
+/* Envelope Flap Shape */
+.clip-flap {
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+}
+
+/* Slide Animation */
+@keyframes letterRise {
+  from {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-letterRise {
+  animation: letterRise 1.2s ease forwards;
+}
